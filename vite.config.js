@@ -88,7 +88,7 @@ export default defineConfig(async () => ({
     // 但**圖表庫維持獨立** —— 它只有統計頁用得到,併進共用包等於每個人都要多載半 MB。
     rolldownOptions: {
       output: {
-        advancedChunks: {
+        codeSplitting: {
           groups: [
             { name: 'vendor-charts', test: /node_modules[\\/](echarts|vue-echarts|zrender)/ },
             { name: 'vendor-vuetify', test: /node_modules[\\/]vuetify/ },
