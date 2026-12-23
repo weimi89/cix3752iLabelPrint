@@ -4,10 +4,14 @@ import vuetify from 'vite-plugin-vuetify'
 import AutoImport from 'unplugin-auto-import/vite'
 import Components from 'unplugin-vue-components/vite'
 import { fileURLToPath, URL } from 'node:url'
+import { createHash } from 'node:crypto'
 
 const host = process.env.TAURI_DEV_HOST
 
 export default defineConfig(async () => ({
+  // 預先打包的暫存依專案資料夾路徑各用一份：各工作目錄的 node_modules 連到同一份，共用暫存時
+  // 會互相蓋掉，前端出現 504（Outdated Optimize Dep）或整頁空白。必須留在 node_modules 裡，才不會進版控。
+  cacheDir: `node_modules/.vite-${createHash('sha1').update(import.meta.dirname).digest('hex').slice(0, 8)}`,
   plugins: [
     {
       // 正式版的旗標由後端在 index.html 注入(見 server/assets.rs);dev 由 Vite 提供
