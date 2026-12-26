@@ -354,8 +354,11 @@ const handleClear = async () => {
           <VIcon icon="tabler-x" size="14" />
         </VBtn>
         <VCard>
-          <VCardItem>
-            <VCardTitle class="text-body-large">{{ $t('page.cache.camera.previewTitle') }}</VCardTitle>
+          <VCardItem class="px-5 py-3">
+            <VCardTitle class="d-flex align-center ga-2 text-body-large font-weight-medium">
+              <VIcon icon="tabler-camera" size="18" color="primary" />
+              {{ $t('page.cache.camera.previewTitle') }}
+            </VCardTitle>
           </VCardItem>
           <VDivider />
           <VCardText>

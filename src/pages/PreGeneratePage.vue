@@ -495,17 +495,15 @@ const saveSchedule = async () => {
     <!-- 自動排程設定對話框(persistent:點遮罩 / ESC 不關,避免誤觸丟失編輯,對齊其他編輯對話框) -->
     <VDialog v-model="scheduleDialog" max-width="460" persistent>
       <VCard class="sched-card">
-        <VCardItem>
-          <template #prepend>
-            <VAvatar color="primary" variant="tonal" rounded>
-              <VIcon icon="tabler-clock-cog" />
-            </VAvatar>
-          </template>
-          <VCardTitle>{{ $t('page.preGenerate.scheduleTitle') }}</VCardTitle>
-          <VCardSubtitle class="text-wrap">{{ $t('page.preGenerate.scheduleHint') }}</VCardSubtitle>
+        <VCardItem class="px-5 py-3">
+          <VCardTitle class="d-flex align-center ga-2 text-body-large font-weight-medium">
+            <VIcon icon="tabler-clock-cog" size="18" color="primary" />
+            {{ $t('page.preGenerate.scheduleTitle') }}
+          </VCardTitle>
         </VCardItem>
         <VDivider />
         <VCardText>
+          <div class="text-body-small text-medium-emphasis mb-4">{{ $t('page.preGenerate.scheduleHint') }}</div>
           <VAlert v-if="scheduleError" type="error" variant="tonal" density="compact" class="mb-4">{{ scheduleError }}</VAlert>
 
           <!-- 主開關:醒目列,顯示啟用 / 關閉狀態 -->
@@ -551,7 +549,7 @@ const saveSchedule = async () => {
 
           <!-- 預產來源:chip 切換 -->
           <div class="text-body-medium font-weight-medium mt-5 mb-2">{{ $t('page.preGenerate.scheduleSources') }}</div>
-          <div class="d-flex ga-2">
+          <div class="d-flex flex-wrap ga-2">
             <VChip
               :color="sched.sources.includes('clearance') ? 'primary' : 'default'"
               :variant="sched.sources.includes('clearance') ? 'flat' : 'tonal'"
@@ -835,10 +833,20 @@ const saveSchedule = async () => {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
   padding: 10px 16px;
   border-radius: 10px;
   background-color: rgba(var(--v-theme-on-surface), 0.04);
   transition: background-color 0.2s ease;
+
+  // 說明文字長時由文字折行，開關不縮也不被推出框外
+  > div:first-child {
+    min-inline-size: 0;
+  }
+
+  > :deep(.v-input) {
+    flex: 0 0 auto;
+  }
 
   &--on { background-color: rgba(var(--v-theme-primary), 0.1); }
 }

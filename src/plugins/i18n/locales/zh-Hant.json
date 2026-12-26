@@ -575,7 +575,7 @@
         "zoom": "數位變焦",
         "zoomHint": "1x = 原畫面;往右拉裁切中央放大(拉近)。相機擺不到理想位置時可用來對準讀碼站",
         "openPreview": "相機預覽 / 對位變焦",
-        "previewTitle": "相機預覽 — 對位 / 即時變焦",
+        "previewTitle": "相機預覽",
         "zoomLiveHint": "拖動即時生效(預覽立刻改變、不必存檔);關閉後按下方儲存才會永久保存",
         "capture": "拍照存證一張",
         "captureSaved": "已拍照存檔:{name}",
@@ -1124,10 +1124,10 @@
       "repeatTitle": "重覆列印 {n} 次",
       "repeatMore": "…還有 {n} 次",
       "removeFromPrint": "從列印區移除",
-      "missingPrinterTitle": "以下物流商尚未設定印表機",
+      "missingPrinterTitle": "尚未設定印表機",
       "missingPrinterDesc": "共 {n} 筆訂單會被跳過(不會出單)。請先到「印表機設定」頁指派印表機,或仍要列印(跳過這些筆)。",
       "btnContinueAnyway": "仍要列印(跳過)",
-      "btnGoSetupPrinter": "去「印表機設定」"
+      "btnGoSetupPrinter": "前往設定"
     },
     "auto": {
       "title": "自動印單",

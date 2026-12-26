@@ -491,7 +491,7 @@
       "dateQueryBtn": "Chạy tạo trước trong ngày",
       "dateNotFound": "Ngày này không có dữ liệu",
       "scheduleBtn": "Lịch tự động",
-      "scheduleTitle": "Lịch tự động tạo trước nhãn",
+      "scheduleTitle": "Lịch tạo nhãn tự động",
       "scheduleHint": "Mỗi ngày đến giờ đã đặt, tự động truy vấn toàn bộ đơn trong ngày và tải trước nhãn về bộ nhớ đệm (không cần mở trang, không cần thao tác)",
       "scheduleEnabled": "Bật lịch tự động",
       "scheduleOn": "Đã bật, sẽ tự động chạy theo các mốc giờ bên dưới",
@@ -575,7 +575,7 @@
         "zoom": "Thu phóng số",
         "zoomHint": "1x = ảnh gốc; kéo phải để cắt giữa và phóng to (kéo gần). Dùng khi không đặt được camera đúng vị trí để canh trạm đọc mã",
         "openPreview": "Xem trước camera / Canh & thu phóng",
-        "previewTitle": "Xem trước camera — Canh khung / Thu phóng trực tiếp",
+        "previewTitle": "Xem trước camera",
         "zoomLiveHint": "Kéo là áp dụng ngay (xem trước đổi liền, không cần lưu); đóng lại rồi bấm Lưu mới lưu vĩnh viễn",
         "capture": "Chụp một ảnh bằng chứng",
         "captureSaved": "Đã chụp và lưu: {name}",
@@ -1001,7 +1001,7 @@
       },
       "remote": {
         "btn": "Điều khiển từ điện thoại",
-        "title": "Dùng điện thoại điều khiển tạm dừng kênh",
+        "title": "Điều khiển bằng điện thoại",
         "hint": "Điện thoại kết nối cùng mạng LAN, quét mã QR bên dưới hoặc nhập địa chỉ để tạm dừng / khôi phục bất kỳ kênh nào (rất tiện khi thay giấy).",
         "noIp": "Không tìm thấy IP mạng LAN, vui lòng kiểm tra máy đã kết nối mạng LAN"
       },
@@ -1124,10 +1124,10 @@
       "repeatTitle": "In trùng lặp {n} lần",
       "repeatMore": "… còn {n} lần",
       "removeFromPrint": "Xoá khỏi vùng in",
-      "missingPrinterTitle": "Các hãng vận chuyển sau chưa được gán máy in",
+      "missingPrinterTitle": "Chưa gán máy in",
       "missingPrinterDesc": "Tổng {n} đơn sẽ bị bỏ qua (không in). Vui lòng vào trang \"Cài đặt máy in\" để gán máy in, hoặc vẫn tiếp tục in (sẽ bỏ qua các đơn này).",
-      "btnContinueAnyway": "Vẫn in (bỏ qua)",
-      "btnGoSetupPrinter": "Đến \"Cài đặt máy in\""
+      "btnContinueAnyway": "Vẫn in",
+      "btnGoSetupPrinter": "Đi cài đặt"
     },
     "auto": {
       "title": "Tự động in",

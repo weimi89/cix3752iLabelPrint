@@ -640,18 +640,27 @@ const groupedStatus = computed(() => {
 
     <!-- 列印前提示:有訂單的物流商沒設定印表機 -->
     <VDialog v-model="showMissingPrinterDialog" max-width="560">
+      <div style="position: relative;">
+        <VBtn
+          icon
+          variant="elevated"
+          size="x-small"
+          style="position: absolute; top: -12px; right: -12px; z-index: 10;"
+          :aria-label="$t('common.close')"
+          @click="showMissingPrinterDialog = false"
+        >
+          <VIcon icon="tabler-x" size="14" />
+        </VBtn>
       <VCard>
-        <VCardItem>
-          <template #prepend>
-            <VAvatar color="warning" variant="tonal">
-              <VIcon icon="tabler-alert-triangle" />
-            </VAvatar>
-          </template>
-          <VCardTitle>{{ $t('page.scan.missingPrinterTitle') }}</VCardTitle>
-          <VCardSubtitle>{{ $t('page.scan.missingPrinterDesc', { n: missingPrinterTotal }) }}</VCardSubtitle>
+        <VCardItem class="px-5 py-3">
+          <VCardTitle class="d-flex align-center ga-2 text-body-large font-weight-medium">
+            <VIcon icon="tabler-alert-triangle" size="18" color="warning" />
+            {{ $t('page.scan.missingPrinterTitle') }}
+          </VCardTitle>
         </VCardItem>
         <VDivider />
         <VCardText>
+          <div class="text-body-small text-medium-emphasis mb-4">{{ $t('page.scan.missingPrinterDesc', { n: missingPrinterTotal }) }}</div>
           <VList density="compact" class="py-0">
             <VListItem
               v-for="(sns, code) in missingPrinterGroups"
@@ -673,9 +682,6 @@ const groupedStatus = computed(() => {
         </VCardText>
         <VDivider />
         <VCardActions>
-          <VBtn variant="text" @click="showMissingPrinterDialog = false">
-            {{ $t('common.cancel') }}
-          </VBtn>
           <VSpacer />
           <VBtn variant="text" color="warning" @click="confirmPrintAnyway">
             {{ $t('page.scan.btnContinueAnyway') }}
@@ -686,6 +692,7 @@ const groupedStatus = computed(() => {
           </VBtn>
         </VCardActions>
       </VCard>
+      </div>
     </VDialog>
   </div>
 </template>

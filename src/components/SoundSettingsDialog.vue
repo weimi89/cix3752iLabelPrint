@@ -99,10 +99,12 @@ const saveSettings = () => {
         <VIcon icon="tabler-x" size="14" />
       </VBtn>
       <VCard>
-        <div class="d-flex align-center px-4" style="min-block-size: 54px;">
-          <VIcon icon="tabler-volume" size="24" class="me-2" />
-          <span class="text-title-large">{{ $t('soundSettings.title') }}</span>
-        </div>
+        <VCardItem class="px-5 py-3">
+          <VCardTitle class="d-flex align-center ga-2 text-body-large font-weight-medium">
+            <VIcon icon="tabler-volume" size="18" color="primary" />
+            {{ $t('soundSettings.title') }}
+          </VCardTitle>
+        </VCardItem>
         <VDivider />
         <VCardText>
           <div class="d-flex flex-column ga-4">
